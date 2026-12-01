@@ -4,7 +4,7 @@ import re
 
 from django.template.loader import render_to_string
 
-from .toontjehoger_1_mozart import toontjehoger_ranks
+from .toontjehoger_1_mozart import get_info_button, toontjehoger_ranks
 from experiment.actions.button import Button
 from experiment.actions.explainer import Explainer, Step
 from experiment.actions.playback import PlayButtons, PlaybackSection
@@ -31,7 +31,7 @@ class ToontjeHoger3Plink(BaseRules):
     SCORE_EXTRA_1_CORRECT = 4
     SCORE_EXTRA_2_CORRECT = 4
     SCORE_EXTRA_WRONG = 0
-    relevant_results = ["plink"]
+    counted_result_identifiers = ["plink"]
 
     def validate_playlist(self, playlist: Playlist):
         """The original Toontjehoger (Plink) playlist has the following format:
@@ -316,7 +316,7 @@ class ToontjeHoger3Plink(BaseRules):
             session=session,
             final_text=final_text,
             rank=toontjehoger_ranks(session),
-            button=Button("Wat hebben we getest?"),
+            button=Button("Wat hebben we getest?", link=""),
         )
 
         # Info page
@@ -324,9 +324,7 @@ class ToontjeHoger3Plink(BaseRules):
         info = Info(
             body=body,
             heading="Muziekherkenning",
-            button=Button(
-                "Terug naar ToontjeHoger",
-            ),
+            button=get_info_button(session),
         )
 
         return [score, final, info]
