@@ -31,7 +31,7 @@ class ToontjeHoger3Plink(BaseRules):
     SCORE_EXTRA_1_CORRECT = 4
     SCORE_EXTRA_2_CORRECT = 4
     SCORE_EXTRA_WRONG = 0
-    relevant_results = ["plink"]
+    counted_result_identifiers = ["plink"]
 
     def validate_playlist(self, playlist: Playlist):
         """The original Toontjehoger (Plink) playlist has the following format:
