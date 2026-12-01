@@ -4,7 +4,7 @@ import re
 
 from django.template.loader import render_to_string
 
-from .toontjehoger_1_mozart import toontjehoger_ranks
+from .toontjehoger_1_mozart import get_info_button, toontjehoger_ranks
 from experiment.actions.button import Button
 from experiment.actions.explainer import Explainer, Step
 from experiment.actions.playback import PlayButtons, PlaybackSection
@@ -316,7 +316,7 @@ class ToontjeHoger3Plink(BaseRules):
             session=session,
             final_text=final_text,
             rank=toontjehoger_ranks(session),
-            button=Button("Wat hebben we getest?"),
+            button=Button("Wat hebben we getest?", link=""),
         )
 
         # Info page
@@ -324,9 +324,7 @@ class ToontjeHoger3Plink(BaseRules):
         info = Info(
             body=body,
             heading="Muziekherkenning",
-            button=Button(
-                "Terug naar ToontjeHoger",
-            ),
+            button=get_info_button(session),
         )
 
         return [score, final, info]

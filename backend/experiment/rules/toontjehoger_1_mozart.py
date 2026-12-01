@@ -13,6 +13,7 @@ from experiment.actions.playback import Autoplay, PlaybackSection
 from experiment.actions.question import ButtonArrayQuestion
 from experiment.actions.score import Score
 from experiment.actions.trial import Trial
+from experiment.actions.utils import get_experiment_url
 from result.utils import prepare_result
 from session.models import Session
 from .base import BaseRules
@@ -31,6 +32,10 @@ def toontjehoger_ranks(session: Session):
         return "SILVER"
     else:
         return "GOLD"
+
+
+def get_info_button(session: Session):
+    return Button("Terug naar ToontjeHoger", link=get_experiment_url(session))
 
 
 class ToontjeHoger1Mozart(BaseRules):
@@ -113,7 +118,7 @@ class ToontjeHoger1Mozart(BaseRules):
         info = Info(
             body=body,
             heading=heading,
-            button=Button("Volgende"),
+            button=get_info_button(session),
         )
         return [info]
 
@@ -226,7 +231,7 @@ class ToontjeHoger1Mozart(BaseRules):
             session=session,
             final_text=final_text,
             rank=toontjehoger_ranks(session),
-            button=Button("Wat hebben we getest?"),
+            button=Button("Wat hebben we getest?", link=""),
         )
 
         # Info page
