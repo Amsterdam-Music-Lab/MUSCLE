@@ -3,7 +3,7 @@ from os.path import join
 
 from django.template.loader import render_to_string
 
-from .toontjehoger_1_mozart import toontjehoger_ranks
+from .toontjehoger_1_mozart import get_info_button, toontjehoger_ranks
 from experiment.actions.button import Button
 from experiment.actions.explainer import Explainer, Step
 from experiment.actions.final import Final
@@ -317,7 +317,7 @@ class ToontjeHoger2Preverbal(BaseRules):
             session=session,
             final_text=final_text,
             rank=toontjehoger_ranks(session),
-            button=Button('Wat hebben we getest?'),
+            button=Button('Wat hebben we getest?', link=""),
         )
 
         # Info page
@@ -326,9 +326,7 @@ class ToontjeHoger2Preverbal(BaseRules):
         info = Info(
             body=body,
             heading="Het eerste luisteren",
-            button=Button(
-                "Terug naar ToontjeHoger",
-            ),
+            button=get_info_button(session),
         )
 
         return [*score, final, info]
