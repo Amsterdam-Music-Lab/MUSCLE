@@ -150,7 +150,7 @@ const RAW_RUNTIME_STATE =
           ["debug", "virtual:428f325a939c2653ad822eb3d75efb02ac311523dd0d4f9645afc39ea00bd86eceac35a9d59c9b6977d76b670a4ef0ae057ea572338a44729aa592711a8c05a3#npm:4.4.3"],\
           ["gensync", "npm:1.0.0-beta.2"],\
           ["json5", "npm:2.2.3"],\
-          ["semver", "npm:6.3.1"]\
+          ["semver", "npm:6.3.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -190,7 +190,7 @@ const RAW_RUNTIME_STATE =
           ["@babel/helper-validator-option", "npm:7.29.7"],\
           ["browserslist", "npm:4.28.8"],\
           ["lru-cache", "npm:5.1.1"],\
-          ["semver", "npm:6.3.1"]\
+          ["semver", "npm:6.3.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -7315,10 +7315,10 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["semver", [\
-      ["npm:6.3.1", {\
-        "packageLocation": "../../../.yarn/berry/cache/semver-npm-6.3.1-bcba31fdbe-10c0.zip/node_modules/semver/",\
+      ["npm:6.3.2", {\
+        "packageLocation": "../../../.yarn/berry/cache/semver-npm-6.3.2-7d8788dad7-10c0.zip/node_modules/semver/",\
         "packageDependencies": [\
-          ["semver", "npm:6.3.1"]\
+          ["semver", "npm:6.3.2"]\
         ],\
         "linkType": "HARD"\
       }],\
