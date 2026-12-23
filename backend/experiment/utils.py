@@ -119,6 +119,7 @@ def block_generate_results_data_frame(block_identifier: str) -> pd.DataFrame:
         "expected_response",
         "given_response",
         "score",
+        "comment",
         "section__id",
         "section__song__name",
         "section__song__artist",
