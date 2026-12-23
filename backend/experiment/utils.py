@@ -120,7 +120,7 @@ def block_generate_results_data_frame(block_identifier: str) -> pd.DataFrame:
         "given_response",
         "score",
         "comment",
-        "section__id",
+        "section__filename",
         "section__song__name",
         "section__song__artist",
         "section__tag",
