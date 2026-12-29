@@ -152,6 +152,7 @@ class Playlist(models.Model):
                 # Skip adding or altering this row
                 iteration_error = True
                 global_errors += 1
+                continue
 
             # check for valid numbers
             if not (is_number(row['start_time'])
