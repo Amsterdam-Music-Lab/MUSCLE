@@ -40,6 +40,12 @@ class PlaylistModelTest(TestCase):
         s = self.playlist._update_sections()
         self.assertEqual(s["status"], self.playlist.CSV_ERROR)
 
+    def test_update_sections_short_row_missing_numeric_fields(self):
+        self.playlist.csv = "a,b"
+        result = self.playlist._update_sections()
+        self.assertEqual(result["status"], self.playlist.CSV_ERROR)
+        self.assertIn("Invalid row length", result["messages"][0])
+
     def test_update_sections_not_number(self):
         # Third row string is not a number
         self.playlist.csv = (
