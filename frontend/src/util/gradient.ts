@@ -27,7 +27,7 @@ export const getGradientColor = (startColor: string, endColor: string, min: numb
   const endRGB = hexToRgb(endColor);
   const percentFade = getFade(value, min, max, 0, 1);
   const diffRed = getDifference(startRGB.r, endRGB.r, percentFade);
-  const diffGreen = getDifference(startRGB.g, endRGB.r, percentFade);
+  const diffGreen = getDifference(startRGB.g, endRGB.g, percentFade);
   const diffBlue = getDifference(startRGB.b, endRGB.b, percentFade);
 
   return "rgb(" + Math.round(diffRed) + ", " + Math.round(diffGreen) + ", " + Math.round(diffBlue) + ")";
